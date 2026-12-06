@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio – Zahra Endhita Haryadi</title>
+  <!-- Framework: Tailwind CSS (via CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..900&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ REL NAVIGASI ============ -->
+  <header class="rail">
+    <a href="#home" class="brand" aria-label="Ke beranda">Z.</a>
+    <nav id="nav" class="nav" aria-label="Menu utama">
+      <a href="#home">Beranda</a><a href="#about">Tentang</a><a href="#skills">Kemampuan</a><a href="#projects">Proyek</a><a href="#contact">Kontak</a>
+    </nav>
+    <div class="flex gap-2">
+      <button id="theme" class="icon-btn" aria-label="Ganti tema terang/gelap">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <button id="burger" class="icon-btn burger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ BERANDA ============ -->
+    <section id="home" class="max-w-6xl mx-auto px-5 pt-10 pb-16 md:pt-16 md:pb-24 grid md:grid-cols-[1.35fr_1fr] gap-12 items-center">
+      <div>
+        <h1 class="name"><span><i>Zahra</i></span><span><i>Endhita</i></span><span><i>Haryadi</i></span></h1>
+        <p class="role">Mahasiswa Sistem Informasi yang membangun website dan merancang sistem.</p>
+        <p class="muted mt-3 max-w-md">Saya senang membangun website yang rapi, responsif, dan mudah digunakan.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="btn">Lihat proyek</a>
+          <a href="#contact" class="btn btn-o">Hubungi saya</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <!-- Taruh fotomu di folder yang sama dengan nama foto.jpg -->
+        <div class="frame"><img id="avatar" src="foto.jpg" alt="Foto profil Zahra Endhita Haryadi"></div>
+        <figcaption class="muted text-sm mt-8">Universitas Pamulang</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ TENTANG ============ -->
+    <section id="about" class="sec">
+      <div class="max-w-6xl mx-auto px-5">
+        <h2 class="h2">Tentang saya</h2>
+        <div class="grid md:grid-cols-[1.4fr_1fr] gap-10 items-start">
+          <div>
+            <p class="big">Saya mahasiswa Program Studi Sistem Informasi di Universitas Pamulang yang tertarik pada pengembangan web dan perancangan sistem.</p>
+            <p class="mt-5">Saat ini saya belajar HTML, CSS, JavaScript, dan framework modern untuk membuat aplikasi web yang bermanfaat.</p>
+            <p class="mt-4 muted">Di luar kuliah, saya suka mengerjakan proyek kecil, belajar teknologi baru, dan berkolaborasi dalam tim.</p>
+          </div>
+          <div class="entity">
+            <p class="entity-h">Mahasiswa</p>
+            <dl>
+              <div><dt>Nama</dt><dd>Zahra Endhita Haryadi</dd></div>
+              <div><dt>Kampus</dt><dd>Universitas Pamulang</dd></div>
+              <div><dt>Jurusan</dt><dd>Sistem Informasi</dd></div>
+              <div><dt>Email</dt><dd><a class="link" href="mailto:zahraendhita52@gmail.com">zahraendhita52@gmail.com</a></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KEMAMPUAN ============ -->
+    <section id="skills" class="sec">
+      <div class="max-w-6xl mx-auto px-5">
+        <h2 class="h2">Kemampuan</h2>
+        <ul id="skillList" class="skills"></ul>
+      </div>
+    </section>
+
+    <!-- ============ PROYEK ============ -->
+    <section id="projects" class="sec">
+      <div class="max-w-6xl mx-auto px-5">
+        <h2 class="h2">Proyek</h2>
+        <div id="filters" class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter kategori"></div>
+        <ul id="projectGrid" class="plist"></ul>
+      </div>
+    </section>
+
+    <!-- ============ KONTAK ============ -->
+    <section id="contact" class="sec">
+      <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="h2">Kontak</h2>
+          <p class="max-w-sm">Punya proyek, pertanyaan, atau ingin berkolaborasi? Kirim pesan lewat formulir atau langsung ke email.</p>
+          <a class="mail mt-6 inline-block" href="mailto:zahraendhita52@gmail.com">zahraendhita52@gmail.com</a>
+        </div>
+        <form id="form" class="space-y-6" novalidate>
+          <label class="lbl">Nama<input class="field" id="fName" autocomplete="name" required></label>
+          <label class="lbl">Email<input class="field" id="fEmail" type="email" autocomplete="email" required></label>
+          <label class="lbl">Pesan<textarea class="field" id="fMsg" rows="4" required></textarea></label>
+          <p id="status" class="text-sm" role="status"></p>
+          <button class="btn" type="submit">Kirim pesan</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-4 justify-between items-center text-sm">
+      <p class="muted">© <span id="year"></span> Zahra Endhita Haryadi. Dibuat dengan HTML, CSS, JavaScript &amp; Tailwind.</p>
+      <div class="flex gap-5">
+        <a href="https://github.com/" class="link">GitHub</a>
+        <a href="https://linkedin.com/" class="link">LinkedIn</a>
+        <a href="https://instagram.com/" class="link">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="top" class="btn" aria-label="Kembali ke atas">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
